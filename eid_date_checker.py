@@ -1,6 +1,4 @@
 import streamlit as st
-import pandas as pd
-from datetime import datetime
 
 # ──────────────────────────────────────────────────────────
 # Page Configuration
@@ -13,24 +11,20 @@ st.set_page_config(
 )
 
 # ──────────────────────────────────────────────────────────
-# Custom CSS - Islamic Theme
+# Custom CSS
 # ──────────────────────────────────────────────────────────
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
-/* Hide Streamlit defaults */
 #MainMenu {visibility: hidden;}
 footer {visibility: hidden;}
 header {visibility: hidden;}
 .stApp > header {display: none;}
 
-/* Main background */
 .stApp {
     background: linear-gradient(160deg, #0a1628 0%, #0f2035 30%, #132d4a 60%, #0d1f33 100%);
 }
-
-/* Star pattern overlay */
 .stApp::before {
     content: '';
     position: fixed;
@@ -44,12 +38,10 @@ header {visibility: hidden;}
     z-index: 0;
 }
 
-/* Hero header */
 .hero-header {
     text-align: center;
     padding: 2rem 1rem 1rem;
-    position: relative;
-    z-index: 1;
+    position: relative; z-index: 1;
 }
 .hero-header h1 {
     font-family: 'Amiri', serif;
@@ -57,159 +49,91 @@ header {visibility: hidden;}
     background: linear-gradient(135deg, #f0d078 0%, #c9a84c 50%, #f5e6a3 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    margin: 0;
-    line-height: 1.3;
+    margin: 0; line-height: 1.3;
 }
 .hero-header .subtitle {
     font-family: 'Poppins', sans-serif;
-    font-size: 1rem;
-    color: #7a9cb8;
-    font-weight: 300;
-    margin-top: 0.3rem;
+    font-size: 1rem; color: #7a9cb8; font-weight: 300; margin-top: 0.3rem;
 }
 .hero-header .range {
     font-family: 'Poppins', sans-serif;
-    font-size: 0.75rem;
-    color: #4a6478;
-    margin-top: 0.2rem;
+    font-size: 0.75rem; color: #4a6478; margin-top: 0.2rem;
 }
-
-/* Crescent divider */
 .crescent-divider {
-    text-align: center;
-    font-size: 1.6rem;
-    color: #c9a84c;
-    margin: 0.5rem 0;
-    opacity: 0.6;
+    text-align: center; font-size: 1.6rem; color: #c9a84c; margin: 0.5rem 0; opacity: 0.6;
 }
 
-/* Result card */
 .result-card {
     background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(201,168,76,0.02) 100%);
     border: 1px solid rgba(201,168,76,0.25);
-    border-radius: 20px;
-    padding: 2rem 1.5rem;
-    text-align: center;
-    margin: 1rem auto;
-    max-width: 550px;
-    position: relative;
-    overflow: hidden;
+    border-radius: 20px; padding: 2rem 1.5rem;
+    text-align: center; margin: 1rem auto; max-width: 550px;
+    position: relative; overflow: hidden;
 }
 .result-card::before {
     content: '';
-    position: absolute;
-    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
     background: linear-gradient(135deg, rgba(201,168,76,0.3), transparent, rgba(201,168,76,0.15));
-    border-radius: 21px;
-    z-index: -1;
+    border-radius: 21px; z-index: -1;
 }
 .result-card .eid-type {
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.85rem;
-    color: #8eafc8;
-    font-weight: 300;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    font-family: 'Poppins', sans-serif; font-size: 0.85rem;
+    color: #8eafc8; font-weight: 300; letter-spacing: 1px; text-transform: uppercase;
 }
 .result-card .hijri-year {
-    font-family: 'Poppins', sans-serif;
-    font-size: 3.2rem;
-    font-weight: 800;
+    font-family: 'Poppins', sans-serif; font-size: 3.2rem; font-weight: 800;
     background: linear-gradient(135deg, #f0d078, #c9a84c);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    line-height: 1.1;
-    margin: 0.3rem 0;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1.1; margin: 0.3rem 0;
 }
 .result-card .greg-date {
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.5rem;
-    color: #e0d4c0;
-    font-weight: 300;
-    margin: 0.4rem 0 0.8rem;
+    font-family: 'Poppins', sans-serif; font-size: 1.5rem;
+    color: #e0d4c0; font-weight: 300; margin: 0.4rem 0 0.8rem;
 }
 .result-card .day-badge {
-    display: inline-block;
-    padding: 0.6rem 1.5rem;
-    border-radius: 12px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 600;
+    display: inline-block; padding: 0.6rem 1.5rem;
+    border-radius: 12px; font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem; font-weight: 600;
 }
 .result-card .day-urdu {
-    font-family: 'Amiri', serif;
-    font-size: 1.3rem;
-    margin-left: 0.5rem;
+    font-family: 'Amiri', serif; font-size: 1.3rem; margin-left: 0.5rem;
 }
 .result-card .note {
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.7rem;
-    color: #c9a84c;
-    margin-top: 0.8rem;
-    opacity: 0.7;
+    font-family: 'Poppins', sans-serif; font-size: 0.7rem;
+    color: #c9a84c; margin-top: 0.8rem; opacity: 0.7;
 }
 .this-year-badge {
     display: inline-block;
     background: linear-gradient(135deg, #c9a84c, #e8c44e);
-    color: #0a1628;
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.65rem;
-    font-weight: 700;
-    padding: 0.2rem 0.7rem;
-    border-radius: 20px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-bottom: 0.5rem;
+    color: #0a1628; font-family: 'Poppins', sans-serif;
+    font-size: 0.65rem; font-weight: 700;
+    padding: 0.2rem 0.7rem; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.5rem;
 }
 
-/* Table styling */
 .eid-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    font-family: 'Poppins', sans-serif;
-    margin-top: 0.5rem;
+    width: 100%; border-collapse: separate; border-spacing: 0;
+    font-family: 'Poppins', sans-serif; margin-top: 0.5rem;
 }
 .eid-table thead th {
-    background: rgba(201,168,76,0.1);
-    color: #c9a84c;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    padding: 0.8rem 0.6rem;
-    border-bottom: 1px solid rgba(201,168,76,0.15);
-    text-align: left;
+    background: rgba(201,168,76,0.1); color: #c9a84c;
+    font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.8px; padding: 0.8rem 0.6rem;
+    border-bottom: 1px solid rgba(201,168,76,0.15); text-align: left;
 }
-.eid-table tbody tr {
-    transition: background 0.15s ease;
-}
-.eid-table tbody tr:hover {
-    background: rgba(255,255,255,0.04);
-}
-.eid-table tbody tr.current-year {
-    background: rgba(201,168,76,0.1);
-}
+.eid-table tbody tr { transition: background 0.15s ease; }
+.eid-table tbody tr:hover { background: rgba(255,255,255,0.04); }
+.eid-table tbody tr.current-year { background: rgba(201,168,76,0.1); }
 .eid-table tbody td {
-    padding: 0.6rem;
-    border-bottom: 1px solid rgba(255,255,255,0.03);
-    font-size: 0.85rem;
-    color: #a0b8cc;
+    padding: 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.03);
+    font-size: 0.85rem; color: #a0b8cc;
 }
-.eid-table tbody td.hijri-col {
-    font-weight: 600;
-    color: #d4c8a8;
-}
+.eid-table tbody td.hijri-col { font-weight: 600; color: #d4c8a8; }
 .eid-table .day-dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    margin-right: 6px;
-    vertical-align: middle;
+    display: inline-block; width: 8px; height: 8px;
+    border-radius: 50%; margin-right: 6px; vertical-align: middle;
 }
 
-/* Selectbox / input styling overrides */
 div[data-baseweb="select"] {
     background: rgba(0,0,0,0.3) !important;
     border-color: rgba(201,168,76,0.2) !important;
@@ -219,57 +143,29 @@ div[data-baseweb="select"] {
     font-family: 'Poppins', sans-serif !important;
     font-weight: 400 !important;
 }
-.stRadio > div {
-    gap: 0.5rem;
-}
 
-/* Metric / info boxes */
 .info-box {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 12px;
-    padding: 1rem;
-    text-align: center;
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px; padding: 1rem; text-align: center;
     font-family: 'Poppins', sans-serif;
 }
 .info-box .label {
-    font-size: 0.7rem;
-    color: #5d7a94;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin-bottom: 0.3rem;
+    font-size: 0.7rem; color: #5d7a94; text-transform: uppercase;
+    letter-spacing: 0.8px; margin-bottom: 0.3rem;
 }
-.info-box .value {
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: #e0d4c0;
-}
+.info-box .value { font-size: 1.4rem; font-weight: 700; color: #e0d4c0; }
 
-/* Footer */
 .footer {
-    text-align: center;
-    padding: 2rem 1rem;
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.75rem;
-    color: #3d5568;
+    text-align: center; padding: 2rem 1rem;
+    font-family: 'Poppins', sans-serif; font-size: 0.75rem; color: #3d5568;
 }
-.footer a {
-    color: #c9a84c;
-    text-decoration: none;
-}
+.footer a { color: #c9a84c; text-decoration: none; }
 
-/* Tab styling */
-.stTabs [data-baseweb="tab-list"] {
-    gap: 0.5rem;
-    justify-content: center;
-}
+.stTabs [data-baseweb="tab-list"] { gap: 0.5rem; justify-content: center; }
 .stTabs [data-baseweb="tab"] {
-    font-family: 'Poppins', sans-serif !important;
-    font-weight: 500;
-    color: #7a9cb8;
-    background: rgba(255,255,255,0.03);
-    border-radius: 10px;
-    padding: 0.5rem 1.5rem;
+    font-family: 'Poppins', sans-serif !important; font-weight: 500;
+    color: #7a9cb8; background: rgba(255,255,255,0.03);
+    border-radius: 10px; padding: 0.5rem 1.5rem;
 }
 .stTabs [aria-selected="true"] {
     color: #f0d078 !important;
@@ -401,18 +297,28 @@ DAY_URDU = {
     "Tuesday": "منگل", "Wednesday": "بدھ", "Thursday": "جمعرات",
     "Friday": "جمعہ",
 }
-
 DAY_COLORS = {
     "Saturday": "#2dd4bf", "Sunday": "#f472b6", "Monday": "#60a5fa",
     "Tuesday": "#a78bfa", "Wednesday": "#4ade80", "Thursday": "#fbbf24",
     "Friday": "#34d399",
 }
 
-MONTH_URDU = {
-    "Jan": "جنوری", "Feb": "فروری", "Mar": "مارچ", "Apr": "اپریل",
-    "May": "مئی", "Jun": "جون", "Jul": "جولائی", "Aug": "اگست",
-    "Sep": "ستمبر", "Oct": "اکتوبر", "Nov": "نومبر", "Dec": "دسمبر",
-}
+
+def build_options(data):
+    """Build selectbox options: each entry gets a unique descriptive label."""
+    options = []
+    for e in data:
+        label = f"{e['hijri']} AH / {e['gregorian']}  —  {e['date']}  ({e['day']})"
+        options.append(label)
+    return options
+
+
+def get_default_index(data, hijri_year=CURRENT_HIJRI):
+    """Get the index of a specific Hijri year in the data list."""
+    for i, e in enumerate(data):
+        if e["hijri"] == hijri_year:
+            return i
+    return 0
 
 
 def render_result_card(entry, eid_type="Eid ul-Fitr", emoji="🌙"):
@@ -420,8 +326,6 @@ def render_result_card(entry, eid_type="Eid ul-Fitr", emoji="🌙"):
     is_current = entry["hijri"] == CURRENT_HIJRI
     day_color = DAY_COLORS.get(entry["day"], "#c9a84c")
     day_urdu = DAY_URDU.get(entry["day"], "")
-    month_short = entry["date"].split(" ")[0]
-    month_urdu = MONTH_URDU.get(month_short, "")
 
     badge_html = ""
     if is_current:
@@ -448,15 +352,13 @@ def render_result_card(entry, eid_type="Eid ul-Fitr", emoji="🌙"):
     st.markdown(html, unsafe_allow_html=True)
 
 
-def render_table(data, highlight_hijri=None):
+def render_table(data):
     """Render a styled table."""
     rows_html = ""
     for entry in data:
         day_color = DAY_COLORS.get(entry["day"], "#aaa")
         row_class = "current-year" if entry["hijri"] == CURRENT_HIJRI else ""
-        hijri_extra = ""
-        if entry["hijri"] == CURRENT_HIJRI:
-            hijri_extra = ' style="color: #f0d078; font-weight: 700;"'
+        hijri_extra = ' style="color: #f0d078; font-weight: 700;"' if entry["hijri"] == CURRENT_HIJRI else ""
 
         rows_html += f"""
         <tr class="{row_class}">
@@ -480,13 +382,34 @@ def render_table(data, highlight_hijri=None):
                 <th>دن</th>
             </tr>
         </thead>
-        <tbody>
-            {rows_html}
-        </tbody>
+        <tbody>{rows_html}</tbody>
     </table>
     </div>
     """
     st.markdown(html, unsafe_allow_html=True)
+
+
+def render_eid_tab(data, eid_type, emoji, tab_key):
+    """Render a complete Eid tab with search and results — using selectbox for reliability."""
+    col1, col2, col3 = st.columns([1, 2, 1])
+    with col2:
+        options = build_options(data)
+        default_idx = get_default_index(data, CURRENT_HIJRI)
+
+        selected = st.selectbox(
+            f"🔍 Select Year for {eid_type} / سال منتخب کریں",
+            options=options,
+            index=default_idx,
+            key=f"{tab_key}_select",
+        )
+
+        idx = options.index(selected)
+        result = data[idx]
+        render_result_card(result, eid_type, emoji)
+
+    st.markdown("---")
+    with st.expander(f"📋 View Full {eid_type} Calendar ({len(data)} years)", expanded=False):
+        render_table(data)
 
 
 # ──────────────────────────────────────────────────────────
@@ -502,91 +425,34 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ──────────────────────────────────────────────────────────
-# Tabs: Eid ul-Fitr | Eid ul-Adha | Compare Both
+# Tabs
 # ──────────────────────────────────────────────────────────
-tab1, tab2, tab3 = st.tabs(["🌙 Eid ul-Fitr (عید الفطر)", "🐪 Eid ul-Adha (عید الاضحیٰ)", "📊 Compare Both Eids"])
+tab1, tab2, tab3 = st.tabs([
+    "🌙 Eid ul-Fitr (عید الفطر)",
+    "🐪 Eid ul-Adha (عید الاضحیٰ)",
+    "📊 Compare Both Eids",
+])
 
-# ──────────────────── TAB 1: Eid ul-Fitr ────────────────────
 with tab1:
-    col1, col2, col3 = st.columns([1, 2, 1])
-    with col2:
-        search_type_f = st.radio(
-            "Search by / تلاش کریں",
-            ["Hijri Year (ہجری سال)", "Gregorian Year (عیسوی سال)"],
-            horizontal=True,
-            key="fitr_search_type",
-        )
+    render_eid_tab(eid_fitr_data, "Eid ul-Fitr", "🌙", "fitr")
 
-        if "ہجری" in search_type_f:
-            year_f = st.number_input(
-                "Enter Hijri Year (1401–1450)",
-                min_value=1401, max_value=1450, value=CURRENT_HIJRI,
-                key="fitr_hijri",
-            )
-            result_f = next((e for e in eid_fitr_data if e["hijri"] == year_f), None)
-        else:
-            year_f = st.number_input(
-                "Enter Gregorian Year (1981–2029)",
-                min_value=1981, max_value=2029, value=2026,
-                key="fitr_greg",
-            )
-            result_f = next((e for e in eid_fitr_data if e["gregorian"] == year_f), None)
-
-        if result_f:
-            render_result_card(result_f, "Eid ul-Fitr", "🌙")
-        else:
-            st.warning("No data found for this year. Try a different year.")
-
-    st.markdown("---")
-    with st.expander(f"📋 View Full Eid ul-Fitr Calendar ({len(eid_fitr_data)} years)", expanded=False):
-        render_table(eid_fitr_data)
-
-
-# ──────────────────── TAB 2: Eid ul-Adha ────────────────────
 with tab2:
-    col1, col2, col3 = st.columns([1, 2, 1])
-    with col2:
-        search_type_a = st.radio(
-            "Search by / تلاش کریں",
-            ["Hijri Year (ہجری سال)", "Gregorian Year (عیسوی سال)"],
-            horizontal=True,
-            key="adha_search_type",
-        )
+    render_eid_tab(eid_adha_data, "Eid ul-Adha", "🐪", "adha")
 
-        if "ہجری" in search_type_a:
-            year_a = st.number_input(
-                "Enter Hijri Year (1401–1450)",
-                min_value=1401, max_value=1450, value=CURRENT_HIJRI,
-                key="adha_hijri",
-            )
-            result_a = next((e for e in eid_adha_data if e["hijri"] == year_a), None)
-        else:
-            year_a = st.number_input(
-                "Enter Gregorian Year (1981–2029)",
-                min_value=1981, max_value=2029, value=2026,
-                key="adha_greg",
-            )
-            result_a = next((e for e in eid_adha_data if e["gregorian"] == year_a), None)
-
-        if result_a:
-            render_result_card(result_a, "Eid ul-Adha", "🐪")
-        else:
-            st.warning("No data found for this year. Try a different year.")
-
-    st.markdown("---")
-    with st.expander(f"📋 View Full Eid ul-Adha Calendar ({len(eid_adha_data)} years)", expanded=False):
-        render_table(eid_adha_data)
-
-
-# ──────────────────── TAB 3: Compare Both ────────────────────
 with tab3:
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
-        compare_year = st.number_input(
-            "Enter Hijri Year to Compare (1401–1450)",
-            min_value=1401, max_value=1450, value=CURRENT_HIJRI,
-            key="compare_hijri",
+        hijri_labels = [f"{e['hijri']} AH ({e['gregorian']})" for e in eid_fitr_data]
+        hijri_years = [e["hijri"] for e in eid_fitr_data]
+        default_idx = get_default_index(eid_fitr_data, CURRENT_HIJRI)
+
+        selected_label = st.selectbox(
+            "🔍 Select Hijri Year to Compare / مقابلے کے لیے سال منتخب کریں",
+            options=hijri_labels,
+            index=default_idx,
+            key="compare_select",
         )
+        compare_year = hijri_years[hijri_labels.index(selected_label)]
 
     fitr_entry = next((e for e in eid_fitr_data if e["hijri"] == compare_year), None)
     adha_entry = next((e for e in eid_adha_data if e["hijri"] == compare_year), None)
@@ -598,7 +464,6 @@ with tab3:
         with col_b:
             render_result_card(adha_entry, "Eid ul-Adha", "🐪")
 
-        # Stats row
         st.markdown("<br>", unsafe_allow_html=True)
         c1, c2, c3 = st.columns(3)
         with c1:
@@ -609,21 +474,22 @@ with tab3:
             </div>
             """, unsafe_allow_html=True)
         with c2:
+            fc = DAY_COLORS.get(fitr_entry['day'], '#fff')
             st.markdown(f"""
             <div class="info-box">
                 <div class="label">Eid ul-Fitr Day</div>
-                <div class="value" style="color: {DAY_COLORS.get(fitr_entry['day'], '#fff')};">{fitr_entry['day']}</div>
+                <div class="value" style="color: {fc};">{fitr_entry['day']}</div>
             </div>
             """, unsafe_allow_html=True)
         with c3:
+            ac = DAY_COLORS.get(adha_entry['day'], '#fff')
             st.markdown(f"""
             <div class="info-box">
                 <div class="label">Eid ul-Adha Day</div>
-                <div class="value" style="color: {DAY_COLORS.get(adha_entry['day'], '#fff')};">{adha_entry['day']}</div>
+                <div class="value" style="color: {ac};">{adha_entry['day']}</div>
             </div>
             """, unsafe_allow_html=True)
 
-    # Full comparison table
     st.markdown("---")
     with st.expander("📋 Full Comparison Table — Both Eids", expanded=False):
         comparison_rows = ""
@@ -633,7 +499,6 @@ with tab3:
             row_class = "current-year" if f["hijri"] == CURRENT_HIJRI else ""
             fc = DAY_COLORS.get(f["day"], "#aaa")
             ac = DAY_COLORS.get(a["day"], "#aaa") if a else "#aaa"
-
             comparison_rows += f"""
             <tr class="{row_class}">
                 <td class="hijri-col">{f['hijri']}</td>
@@ -643,26 +508,16 @@ with tab3:
                 <td><span class="day-dot" style="background:{ac};"></span>{a['day'] if a else 'N/A'}</td>
             </tr>
             """
-
         st.markdown(f"""
         <div style="max-height: 500px; overflow-y: auto; border-radius: 14px; border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02);">
         <table class="eid-table">
             <thead>
-                <tr>
-                    <th>Hijri</th>
-                    <th>Eid ul-Fitr Date</th>
-                    <th>Day</th>
-                    <th>Eid ul-Adha Date</th>
-                    <th>Day</th>
-                </tr>
+                <tr><th>Hijri</th><th>Eid ul-Fitr</th><th>Day</th><th>Eid ul-Adha</th><th>Day</th></tr>
             </thead>
-            <tbody>
-                {comparison_rows}
-            </tbody>
+            <tbody>{comparison_rows}</tbody>
         </table>
         </div>
         """, unsafe_allow_html=True)
-
 
 # ──────────────────────────────────────────────────────────
 # Footer
